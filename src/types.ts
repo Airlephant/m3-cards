@@ -2899,6 +2899,10 @@ export interface M3WasteCardConfig extends NotifyConfigBase, DetailModeConfig {
    * @default full
    */
   layout?: "full" | "row" | "tile" | "pill";
+  /** Tap on the compact layouts (row, tile, pill). Unset: more-info, or a bin
+   *  picker when several bins share the day. Navigate to a popup hash
+   *  (e.g. "#abfall") to open the full card in an m3-popup-card. */
+  tap_action?: HaActionConfig;
   show_timeline?: boolean;
   timeline_days?: number;
   /** Rows shown at once, the rest behind "show more"; 0 = all. The name the

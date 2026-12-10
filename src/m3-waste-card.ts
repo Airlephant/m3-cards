@@ -36,6 +36,7 @@ import { TemplatedCard } from "./shared/templated-card";
 import { openEntityDetail } from "./shared/entity-detail";
 import { iconWell } from "./shared/icon-well";
 import { openDropdownMenu } from "./shared/dropdown-menu";
+import { handleAction } from "./shared/actions";
 import { wasteDays, withoutDeviceName } from "./shared/waste";
 import { parseCalendarDate } from "./shared/ha-calendar";
 
@@ -595,6 +596,12 @@ export class M3WasteCard extends TemplatedCard(LitElement) implements LovelaceCa
     // Several bins on one day: a tap asks which one rather than opening the
     // first and leaving the others out of reach.
     const open = (e?: Event) => {
+      // A configured tap_action (navigate to a popup hash, perform-action …)
+      // takes the tap over; without one the card keeps its own behaviour.
+      if (cfg.tap_action) {
+        handleAction(this, this.hass, cfg.tap_action, next?.entity);
+        return;
+      }
       if (!next) return;
       if (sameDay.length < 2) {
         this._moreInfo(next.entity);
@@ -669,7 +676,7 @@ export class M3WasteCard extends TemplatedCard(LitElement) implements LovelaceCa
           role="button"
           tabindex="0"
           aria-label=${label}
-          aria-haspopup=${sameDay.length > 1 ? "listbox" : nothing}
+          aria-haspopup=${!cfg.tap_action && sameDay.length > 1 ? "listbox" : nothing}
           @click=${(e: Event) => open(e)}
           @keydown=${(e: KeyboardEvent) => {
             if (e.key === "Enter" || e.key === " ") {

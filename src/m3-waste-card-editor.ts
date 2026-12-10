@@ -118,6 +118,9 @@ export class M3WasteCardEditor extends LitElement implements LovelaceCardEditor 
           },
         },
       },
+      ...(this._config?.layout && this._config.layout !== "full"
+        ? ([{ name: "tap_action", selector: { ui_action: {} } }] as SchemaEntry[])
+        : []),
       {
         name: "hero_primary",
         selector: {
@@ -313,6 +316,7 @@ export class M3WasteCardEditor extends LitElement implements LovelaceCardEditor 
       name: "editor_name",
       icon: "editor_icon",
       layout: "editor_waste_layout",
+      tap_action: "editor_tap_action",
       hero_primary: "editor_waste_hero_primary",
       show_entity_picture: "editor_waste_show_entity_picture",
       hero_icon: "editor_waste_hero_icon",
